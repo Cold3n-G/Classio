@@ -6929,13 +6929,45 @@ function renderClassHomework(){
         h=>h.classId===currentClassId
       )
       .sort(
-        (a,b)=>String(a.due)
-          .localeCompare(String(b.due))
+        (a,b)=>String(b.date)
+          .localeCompare(String(a.date))
       );
 
-  box.innerHTML=
-    list.length
-    ?list.map(homeworkCard).join("")
+  const subjects=[
+    ...new Set(list.map(h=>h.subject))
+  ].sort((a,b)=>{
+
+    const latestA=list.find(h=>h.subject===a).date;
+    const latestB=list.find(h=>h.subject===b).date;
+
+    return String(latestB).localeCompare(String(latestA));
+
+  });
+
+  box.innerHTML=list.length
+    ?subjects.map(subject=>{
+
+        const subjectHomework=list.filter(
+          h=>h.subject===subject
+        );
+
+        return `
+          <div style="margin-bottom:25px">
+
+            <h3 style="
+              margin:0 0 12px;
+              padding-bottom:8px;
+              border-bottom:1px solid var(--border)
+            ">
+              📚 ${escapeHTML(subject)}
+            </h3>
+
+            ${subjectHomework.map(homeworkCard).join("")}
+
+          </div>
+        `;
+
+      }).join("")
     :`<div class="card empty">
         Nessun compito registrato.
       </div>`;
