@@ -9041,6 +9041,57 @@ function renderReportCards(){
 }
 
 
+function saveReportFirstFinal(
+  recordId,
+  subject,
+  value
+){
+
+  const record=
+    reportCards.find(r=>r.id===recordId);
+
+  if(!record)return;
+
+  if(!record.firstFinals){
+    record.firstFinals={};
+  }
+
+  if(value===""){
+
+    delete record.firstFinals[subject];
+
+  }else{
+
+    const number=Number(value);
+
+    if(
+      !Number.isFinite(number) ||
+      number<1 ||
+      number>10
+    ){
+
+      alert("Inserisci un voto compreso tra 1 e 10.");
+
+      renderReportCards();
+
+      return;
+
+    }
+
+    record.firstFinals[subject]=number;
+
+  }
+
+  saveAccountValue(
+    "reportCards",
+    reportCards
+  );
+
+  renderReportCards();
+
+}
+
+
 function saveReportFinal(
   recordId,
   subject,
