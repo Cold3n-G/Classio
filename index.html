@@ -9066,6 +9066,16 @@ function saveReportFirstFinal(
 
   if(!record)return;
 
+  if(isReportClosed(record.classId,"1")){
+
+    alert("Il primo quadrimestre di questa classe è chiuso.");
+
+    renderReportCards();
+
+    return;
+
+  }
+
   if(!record.firstFinals){
     record.firstFinals={};
   }
