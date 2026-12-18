@@ -2944,6 +2944,46 @@ textarea{
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 
+<!-- MODALE GIUSTIFICA ASSENZA -->
+
+<div class="modal-overlay" id="justification-modal">
+  <div class="modal">
+
+    <h2>Giustifica assenza</h2>
+
+    <div id="justification-info"
+         style="margin-bottom:18px">
+    </div>
+
+    <div class="form-group">
+      <label for="justification-reason">
+        Motivo dell'assenza
+      </label>
+
+      <textarea
+        id="justification-reason"
+        placeholder="Scrivi il motivo dell'assenza...">
+      </textarea>
+    </div>
+
+    <div class="modal-actions">
+
+      <button class="btn btn-secondary"
+              onclick="closeModal('justification-modal')">
+        Annulla
+      </button>
+
+      <button class="btn btn-primary"
+              onclick="saveJustification()">
+        Giustifica
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+
 <!-- MODALE SOSTITUZIONE ORA -->
 
 <div class="modal-overlay" id="substitution-modal">
