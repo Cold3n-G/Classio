@@ -6475,7 +6475,7 @@ function renderClassActivities(){
     .sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 
   const examList=exams
-    .filter(e=>e.classId===currentClassId)
+    .filter(e=>e.classId===currentClassId && e.date>=today())
     .sort((a,b)=>String(a.date).localeCompare(String(b.date)));
 
   const teoria=list.filter(a=>a.type!=="laboratorio");
