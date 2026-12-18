@@ -8443,6 +8443,44 @@ function openModal(idValue){
 }
 
 
+function openJustificationModal(attendanceId){
+
+  const record=attendance.find(
+    a=>a.id===attendanceId
+  );
+
+  if(!record){
+    alert("Assenza non trovata.");
+    return;
+  }
+
+  const modal=document.getElementById(
+    "justification-modal"
+  );
+
+  modal.dataset.attendanceId=record.id;
+
+  document.getElementById(
+    "justification-info"
+  ).innerHTML=`
+    <div style="font-weight:700">
+      ${escapeHTML(getStudentName(record.studentId))}
+    </div>
+
+    <div style="font-size:13px;color:var(--muted);margin-top:6px">
+      Assenza del ${formatDate(record.date)}
+    </div>
+  `;
+
+  document.getElementById(
+    "justification-reason"
+  ).value="";
+
+  openModal("justification-modal");
+
+}
+
+
 function closeModal(idValue){
 
   document
