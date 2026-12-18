@@ -8702,6 +8702,10 @@ function getReportRecord(studentId,classId){
 
   }
 
+    if(!record.firstFinals){
+    record.firstFinals={};
+  }
+
   return record;
 
 }
