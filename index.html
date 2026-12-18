@@ -9127,6 +9127,17 @@ function saveReportFinal(
 
   if(!record)return;
 
+  
+  if(isReportClosed(record.classId,"2")){
+
+    alert("L'anno scolastico di questa classe è chiuso.");
+
+    renderReportCards();
+
+    return;
+
+  }
+
 
   if(value===""){
 
