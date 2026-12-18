@@ -8628,6 +8628,15 @@ function populateClassSelect(
    PAGELLE
 ========================================================= */
 
+function isReportClosed(classId,period){
+
+  return !!reportClosures[
+    `${classId}_${period}`
+  ];
+
+}
+
+
 function getReportSubjects(classId){
 
   const c=getClass(classId);
