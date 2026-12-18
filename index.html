@@ -5779,6 +5779,49 @@ function renderClassCall(){
     </div>
 
     ${renderCallTable(currentClassId)}
+
+    <div style="margin-top:25px">
+
+      <h2 class="section-title">
+        Assenze
+      </h2>
+
+      ${
+        attendance
+          .filter(a=>
+            a.classId===currentClassId &&
+            a.status==="assente" &&
+            !a.justified
+          )
+          .sort((a,b)=>
+            String(b.date).localeCompare(String(a.date))
+          )
+          .map(a=>`
+            <div class="card card-pad"
+                 style="margin-bottom:10px">
+
+              <div style="font-weight:700">
+                ${escapeHTML(getStudentName(a.studentId))}
+              </div>
+
+              <div style="font-size:13px;color:var(--muted);margin:6px 0 12px">
+                Assenza del ${formatDate(a.date)}
+              </div>
+
+              <button class="btn btn-primary btn-small"
+                      onclick="openJustificationModal('${a.id}')">
+                Giustifica assenza
+              </button>
+
+            </div>
+          `)
+          .join("") ||
+        `<div class="card empty">
+           Nessuna assenza da giustificare.
+         </div>`
+      }
+
+    </div>
   `;
 }
 
