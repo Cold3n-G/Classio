@@ -8481,6 +8481,44 @@ function openJustificationModal(attendanceId){
 }
 
 
+function saveJustification(){
+
+  const modal=document.getElementById(
+    "justification-modal"
+  );
+
+  const attendanceId=modal.dataset.attendanceId;
+
+  const reason=document.getElementById(
+    "justification-reason"
+  ).value.trim();
+
+  if(!reason){
+    alert("Inserisci il motivo dell'assenza.");
+    return;
+  }
+
+  const record=attendance.find(
+    a=>a.id===attendanceId
+  );
+
+  if(!record){
+    alert("Assenza non trovata.");
+    return;
+  }
+
+  record.justified=true;
+  record.justification=reason;
+
+  save(BASE_KEYS.attendance,attendance);
+
+  closeModal("justification-modal");
+
+  updateAll();
+
+}
+
+
 function closeModal(idValue){
 
   document
