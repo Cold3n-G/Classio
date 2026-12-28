@@ -9283,6 +9283,52 @@ async function startNewSchoolYear(classId){
 }
 
 
+function saveReportDebt(
+  recordId,
+  subject,
+  kind,
+  checked
+){
+
+  const record=
+    reportCards.find(r=>r.id===recordId);
+
+  if(!record)return;
+
+  if(isReportClosed(record.classId,"2")){
+
+    alert("L'anno scolastico di questa classe è chiuso.");
+
+    renderReportCards();
+
+    return;
+
+  }
+
+  if(!record.debts){
+    record.debts={};
+  }
+
+  if(checked){
+
+    record.debts[subject]=kind;
+
+  }else if(record.debts[subject]===kind){
+
+    delete record.debts[subject];
+
+  }
+
+  saveAccountValue(
+    "reportCards",
+    reportCards
+  );
+
+  renderReportCards();
+
+}
+
+
 function saveReportFirstFinal(
   recordId,
   subject,
