@@ -9006,6 +9006,17 @@ function renderReportCards(){
                   "
                 >
 
+                class="grade ${
+                  isReportClosed(classId,"2") && finalValue!==""
+                    ?Number(finalValue)>=6
+                      ?"grade-good"
+                      :Number(finalValue)>=5
+                        ?"grade-mid"
+                        :"grade-bad"
+                    :""
+                }"
+                ${isReportClosed(classId,"2")?"disabled":""}
+
               </div>
 
               <div style="margin-top:12px">
