@@ -8997,6 +8997,43 @@ function renderReportCards(){
 
               </div>
 
+              <div style="margin-top:12px">
+
+                <strong>Annotazione debito</strong>
+
+                <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+
+                  <label>
+                    <input
+                      type="checkbox"
+                      ${record.debts?.[subject]==="grave"?"checked":""}
+                      onchange="saveReportDebt('${record.id}','${escapeHTML(subject)}','grave',this.checked)"
+                    >
+                    <span style="color:#dc2626">Debito grave</span>
+                  </label>
+
+                  <label>
+                    <input
+                      type="checkbox"
+                      ${record.debts?.[subject]==="lieve"?"checked":""}
+                      onchange="saveReportDebt('${record.id}','${escapeHTML(subject)}','lieve',this.checked)"
+                    >
+                    <span style="color:#d97706">Debito lieve</span>
+                  </label>
+
+                  <label>
+                    <input
+                      type="checkbox"
+                      ${record.debts?.[subject]==="none"?"checked":""}
+                      onchange="saveReportDebt('${record.id}','${escapeHTML(subject)}','none',this.checked)"
+                    >
+                    <span style="color:#16a34a">Senza debito</span>
+                  </label>
+
+                </div>
+
+              </div>
+
             </div>
           `;
 
