@@ -8777,6 +8777,47 @@ function renderReportCards(){
   const classId=classSelect.value;
   const period=periodSelect.value;
 
+  const actions=
+    document.getElementById("report-actions");
+
+  if(actions){
+
+    const closed=isReportClosed(classId,period);
+
+    actions.innerHTML=`
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+
+        <button
+          class="btn btn-primary"
+          onclick="closeReportPeriod('${classId}','${period}')"
+          ${closed?"disabled":""}
+        >
+          ${closed
+            ?"Periodo chiuso"
+            :period==="1"
+              ?"Chiudi quadrimestre"
+              :"Chiudi anno"
+          }
+        </button>
+
+        ${
+          period==="2" && closed
+          ?`
+            <button
+              class="btn btn-danger"
+              onclick="startNewSchoolYear('${classId}')"
+            >
+              Nuovo anno
+            </button>
+          `
+          :""
+        }
+
+      </div>
+    `;
+
+  }
+
   const classStudents=
     getStudentsForClass(classId);
 
