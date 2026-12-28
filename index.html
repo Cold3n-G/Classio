@@ -8656,6 +8656,26 @@ function getReportSubjects(classId){
 
 function getGradeAverage(studentId,subject,period){
 
+    if(period==="1"){
+
+    const student=getStudent(studentId);
+
+    if(
+      student &&
+      isReportClosed(student.classId,"1")
+    ){
+
+      const record=reportCards.find(r=>
+        r.studentId===studentId &&
+        r.classId===student.classId
+      );
+
+      return record?.firstAverages?.[subject] ?? null;
+
+    }
+
+  }
+
   const list=grades.filter(g=>{
 
     if(g.isSpecial)return false;
