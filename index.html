@@ -9193,6 +9193,59 @@ async function closeReportPeriod(classId,period){
 }
 
 
+async function startNewSchoolYear(classId){
+
+  if(!isReportClosed(classId,"2")){
+
+    alert("Prima devi chiudere l'anno scolastico.");
+
+    return;
+
+  }
+
+  if(!confirm(
+    "Vuoi iniziare un nuovo anno scolastico? Verranno eliminati i voti del secondo quadrimestre e azzerate le pagelle di questa classe."
+  ))return;
+
+  grades=grades.filter(g=>{
+
+    if(g.classId!==classId)return true;
+    if(!g.date)return true;
+
+    const month=
+      Number(String(g.date).split("-")[1]);
+
+    return !(month>=2&&month<=6);
+
+  });
+
+  reportCards.forEach(record=>{
+
+    if(record.classId!==classId)return;
+
+    record.firstFinals={};
+    record.finals={};
+    record.firstAverages={};
+    record.judgment="";
+
+    if(record.debts){
+      record.debts={};
+    }
+
+  });
+
+  delete reportClosures[`${classId}_1`];
+  delete reportClosures[`${classId}_2`];
+
+  await saveAll();
+
+  renderReportCards();
+
+  alert("Nuovo anno scolastico iniziato!");
+
+}
+
+
 function saveReportFirstFinal(
   recordId,
   subject,
