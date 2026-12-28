@@ -9099,6 +9099,80 @@ function renderReportCards(){
 }
 
 
+async function closeReportPeriod(classId,period){
+
+  const isFirst=period==="1";
+
+  const message=isFirst
+    ?"Vuoi chiudere il primo quadrimestre? I voti ordinari del registro di questa classe verranno eliminati."
+    :"Vuoi chiudere l'anno scolastico per questa classe?";
+
+  if(!confirm(message))return;
+
+  if(isReportClosed(classId,period))return;
+
+  if(isFirst){
+
+    const classStudents=
+      getStudentsForClass(classId);
+
+    const subjectsList=
+      getReportSubjects(classId);
+
+    classStudents.forEach(student=>{
+
+      const record=
+        getReportRecord(student.id,classId);
+
+      if(!record.firstAverages){
+        record.firstAverages={};
+      }
+
+      subjectsList.forEach(subject=>{
+
+        record.firstAverages[subject]=
+          getGradeAverage(
+            student.id,
+            subject,
+            "1"
+          );
+
+      });
+
+    });
+
+    grades=grades.filter(g=>{
+
+      if(g.classId!==classId)return true;
+      if(g.isSpecial)return true;
+      if(!g.date)return true;
+
+      const month=
+        Number(String(g.date).split("-")[1]);
+
+      return !(month>=9||month===1);
+
+    });
+
+  }
+
+  reportClosures[
+    `${classId}_${period}`
+  ]=true;
+
+  await saveAll();
+
+  renderReportCards();
+
+  alert(
+    isFirst
+      ?"Primo quadrimestre chiuso."
+      :"Anno scolastico chiuso."
+  );
+
+}
+
+
 function saveReportFirstFinal(
   recordId,
   subject,
